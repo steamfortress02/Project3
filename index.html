@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Timed Typing Test App</title>
-    <script src="script.js" async></script>
-    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700,700i,900,900i" type="text/css" media="all">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700,700i,900,900i" type="text/css" media="all">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -18,9 +18,59 @@
         <article class="intro">
             <p>This is a typing test. Your goal is to duplicate the provided text, EXACTLY, in the field below. The timer starts when you start typing, and only stops when you match this text exactly. Good Luck!</p>
         </article><!-- .intro -->
+
         <section class="test-area">
+            <!-- Live Performance Metrics Bar -->
+            <div class="stats-bar" aria-live="polite">
+                <div class="stat-tile">
+                    <span class="stat-label">WPM</span>
+                    <span id="wpm-display" class="stat-value">0</span>
+                </div>
+                <div class="stat-tile">
+                    <span class="stat-label">Errors</span>
+                    <span id="error-display" class="stat-value">0</span>
+                </div>
+                <div class="stat-tile">
+                    <span class="stat-label">Accuracy</span>
+                    <span id="accuracy-display" class="stat-value">100%</span>
+                </div>
+            </div><!-- .stats-bar -->
+
+            <!-- Topic #30: The "Ghost" Typer Pace Racer -->
+            <section class="ghost-panel" aria-label="Ghost Typer pace tracker">
+                <div class="ghost-controls">
+                    <label class="ghost-toggle-label" for="ghost-toggle">
+                        <input type="checkbox" id="ghost-toggle" checked>
+                        <span>Ghost Typer</span>
+                    </label>
+                    <div class="ghost-slider-group">
+                        <label for="ghost-wpm">Target:</label>
+                        <input type="range" id="ghost-wpm" min="20" max="120" step="5" value="45">
+                        <span id="ghost-wpm-value" class="ghost-wpm-value">45 WPM</span>
+                    </div>
+                    <span id="ghost-status" class="ghost-status">Ready to race</span>
+                </div>
+
+                <div class="ghost-track">
+                    <div class="track-row">
+                        <span class="track-label">You</span>
+                        <div class="track-bar">
+                            <div id="user-progress-fill" class="track-fill user-fill"></div>
+                        </div>
+                        <span id="user-progress-pct" class="track-pct">0%</span>
+                    </div>
+                    <div class="track-row" id="ghost-track-row">
+                        <span class="track-label">Ghost</span>
+                        <div class="track-bar">
+                            <div id="ghost-progress-fill" class="track-fill ghost-fill"></div>
+                        </div>
+                        <span id="ghost-progress-pct" class="track-pct">0%</span>
+                    </div>
+                </div>
+            </section><!-- .ghost-panel -->
+
             <div id="origin-text">
-                <p>The text to test.</p>
+                <p>Loading typing prompt...</p>
             </div><!-- #origin-text -->
 
             <div class="test-wrapper">
@@ -32,8 +82,31 @@
                     <div class="timer">00:00:00</div>
                 </section>
 
-                <button id="reset">Start over</button>
+                <button id="reset" type="button">Start over</button>
             </div><!-- .meta -->
+
+            <!-- Results & Analytics Grid: High Scores + Topic #25 Mistake Map -->
+            <section class="analytics-grid">
+                <div class="panel-card high-scores-panel">
+                    <div class="panel-header">
+                        <h2>Top 3 Fastest Scores</h2>
+                        <button id="clear-scores" class="panel-btn" type="button">Clear</button>
+                    </div>
+                    <ol id="high-scores-list" class="high-scores-list"></ol>
+                </div><!-- .high-scores-panel -->
+
+                <div class="panel-card mistake-map-panel">
+                    <div class="panel-header">
+                        <h2>Mistake Map</h2>
+                        <div class="panel-actions">
+                            <button id="mistake-scope-session" class="panel-btn active" type="button">This Test</button>
+                            <button id="mistake-scope-all" class="panel-btn" type="button">All-Time</button>
+                            <button id="clear-mistakes" class="panel-btn" type="button">Reset</button>
+                        </div>
+                    </div>
+                    <div id="mistake-chart" class="mistake-chart" role="img" aria-label="Bar chart of most frequently missed characters"></div>
+                </div><!-- .mistake-map-panel -->
+            </section><!-- .analytics-grid -->
         </section><!-- .test-area -->
     </main>
 

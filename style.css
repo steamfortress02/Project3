@@ -104,85 +104,493 @@ big {
 /*--------------------------------------------------------------
 Layout
 --------------------------------------------------------------*/
+* {
+	box-sizing: border-box;
+}
+
 body {
-    margin: 0;
-    padding: 0;
+	margin: 0;
+	padding: 0;
+	color: #1e293b;
+	background-color: #ffffff;
 }
 
 .masthead {
-    padding: 1em 2em;
-    background-color: #0D1B2E;
-    color: white;
+	padding: 1em 2em;
+	background-color: #0D1B2E;
+	color: white;
 }
 
 .masthead h1 {
-    text-align: center;
+	text-align: center;
+	margin: 0.4em 0;
 }
 
 .intro {
-    padding: 2em 2em;
-    color: #ffffff;
-    background: #429890;
+	padding: 1.75em 2em;
+	color: #ffffff;
+	background: #429890;
 }
-
 
 .intro p,
 .test-area {
-    margin: 0 auto;
-    max-width: 550px;
+	margin: 0 auto;
+	max-width: 720px;
+}
+
+.intro p {
+	margin-bottom: 0;
 }
 
 .test-area {
-    margin-bottom: 4em;
-    padding: 0 2em;
+	margin-top: 1.5em;
+	margin-bottom: 4em;
+	padding: 0 2em;
 }
 
-.test-wrapper {
-    border: 10px solid grey;
-    border-radius: 10px;
+/*--------------------------------------------------------------
+Live Metrics Bar (WPM / Errors / Accuracy)
+--------------------------------------------------------------*/
+.stats-bar {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.75em;
+	margin-bottom: 1em;
 }
 
+.stat-tile {
+	background: #f7f9fb;
+	border: 1px solid #dce3ea;
+	border-radius: 8px;
+	padding: 0.6em 1em;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.stat-label {
+	font-size: 0.78em;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #64748b;
+	font-weight: 700;
+}
+
+.stat-value {
+	font-size: 1.55em;
+	font-weight: 900;
+	color: #0D1B2E;
+	line-height: 1.2;
+}
+
+/*--------------------------------------------------------------
+Topic #30: The "Ghost" Typer Panel
+--------------------------------------------------------------*/
+.ghost-panel {
+	background: #f7f9fb;
+	border: 1px solid #dce3ea;
+	border-radius: 8px;
+	padding: 0.85em 1em;
+	margin-bottom: 1em;
+}
+
+.ghost-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.75em;
+	margin-bottom: 0.75em;
+}
+
+.ghost-toggle-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	font-weight: 700;
+	color: #0D1B2E;
+	cursor: pointer;
+}
+
+.ghost-slider-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	font-size: 0.9em;
+	color: #334155;
+}
+
+.ghost-slider-group input[type="range"] {
+	width: 110px;
+	accent-color: #7c5cbf;
+	cursor: pointer;
+}
+
+.ghost-wpm-value {
+	font-weight: 700;
+	min-width: 68px;
+	color: #5b3fa3;
+}
+
+.ghost-status {
+	font-size: 0.82em;
+	font-weight: 700;
+	padding: 0.2em 0.65em;
+	border-radius: 999px;
+	background: #e2e8f0;
+	color: #334155;
+}
+
+.ghost-status.ahead {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+.ghost-status.behind {
+	background: #ffedd5;
+	color: #9a3412;
+}
+
+.ghost-status.won {
+	background: #429890;
+	color: #ffffff;
+}
+
+.ghost-status.lost {
+	background: #E95D0F;
+	color: #ffffff;
+}
+
+.ghost-status.disabled {
+	background: #e2e8f0;
+	color: #64748b;
+}
+
+.ghost-track {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45em;
+}
+
+.track-row {
+	display: grid;
+	grid-template-columns: 50px 1fr 44px;
+	align-items: center;
+	gap: 0.6em;
+	font-size: 0.85em;
+}
+
+.track-row.is-hidden {
+	display: none;
+}
+
+.track-label {
+	font-weight: 700;
+	color: #334155;
+}
+
+.track-bar {
+	height: 12px;
+	background: #e2e8f0;
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.track-fill {
+	height: 100%;
+	width: 0%;
+	border-radius: 999px;
+	transition: width 0.08s linear;
+}
+
+.user-fill {
+	background: linear-gradient(90deg, #65CCf3, #429890);
+}
+
+.ghost-fill {
+	background: linear-gradient(90deg, #a78bfa, #7c5cbf);
+}
+
+.track-pct {
+	text-align: right;
+	font-weight: 700;
+	font-size: 0.9em;
+	color: #475569;
+}
+
+/*--------------------------------------------------------------
+Origin Text & Typing Area
+--------------------------------------------------------------*/
 #origin-text {
-    margin: 1em 0;
-    padding: 1em 1em 0;
-    background-color: #ededed;
+	margin: 1em 0;
+	padding: 1em 1em 0;
+	background-color: #ededed;
+	border-radius: 6px;
 }
 
 #origin-text p {
-    margin: 0;
-    padding-bottom: 1em;
+	margin: 0;
+	padding-bottom: 1em;
+	line-height: 1.65;
+	white-space: pre-wrap;
+}
+
+/* Visual ghost cursor inside #origin-text */
+.ghost-passed {
+	background-color: rgba(124, 92, 191, 0.14);
+	border-radius: 2px;
+}
+
+.ghost-cursor {
+	background-color: rgba(124, 92, 191, 0.34);
+	border-bottom: 3px solid #7c5cbf;
+	border-radius: 2px;
 }
 
 .test-wrapper {
-    display: flex;
+	display: flex;
+	border: 10px solid grey;
+	border-radius: 10px;
+	transition: border-color 0.2s ease;
+	background: #ffffff;
 }
 
 .test-wrapper textarea {
-    flex: 1;
+	flex: 1;
+	border: none;
+	outline: none;
+	padding: 0.75em;
+	resize: vertical;
+	border-radius: 4px;
 }
 
 .meta {
-    margin-top: 1em;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+	margin-top: 1em;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.75em;
 }
 
 .timer {
-    font-size: 3em;
-    font-weight: bold;
+	font-size: 3em;
+	font-weight: bold;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
 }
 
 #reset {
-    padding: .5em 1em;
-    font-size: 1.2em;
-    font-weight: bold;
-    color: #E95D0F;
-    background: white ;
-    border: 10px solid #E95D0F;
+	padding: .5em 1em;
+	font-size: 1.2em;
+	font-weight: bold;
+	color: #E95D0F;
+	background: white;
+	border: 10px solid #E95D0F;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 #reset:hover {
-    color: white;
-    background-color: #E95D0F;
+	color: white;
+	background-color: #E95D0F;
+}
+
+/*--------------------------------------------------------------
+Analytics Grid (High Scores + Topic #25 Mistake Map)
+--------------------------------------------------------------*/
+.analytics-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 1.25em;
+	margin-top: 2em;
+}
+
+.panel-card {
+	background: #f7f9fb;
+	border: 1px solid #dce3ea;
+	border-radius: 8px;
+	padding: 1em 1.15em;
+}
+
+.panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5em;
+	margin-bottom: 0.85em;
+	flex-wrap: wrap;
+}
+
+.panel-header h2 {
+	margin: 0;
+	font-size: 1.05em;
+	color: #0D1B2E;
+}
+
+.panel-actions {
+	display: inline-flex;
+	gap: 0.35em;
+	flex-wrap: wrap;
+}
+
+.panel-btn {
+	font-size: 0.75em;
+	font-weight: 700;
+	padding: 0.25em 0.6em;
+	border-radius: 5px;
+	border: 1px solid #cbd5e1;
+	background: #ffffff;
+	color: #334155;
+	cursor: pointer;
+}
+
+.panel-btn:hover {
+	background: #e2e8f0;
+}
+
+.panel-btn.active {
+	background: #0D1B2E;
+	color: #ffffff;
+	border-color: #0D1B2E;
+}
+
+/* High Scores List */
+.high-scores-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55em;
+}
+
+.score-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6em;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 0.5em 0.75em;
+	font-size: 0.9em;
+}
+
+.score-rank {
+	font-weight: 900;
+	color: #429890;
+	min-width: 28px;
+}
+
+.score-time {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: #0D1B2E;
+}
+
+.score-meta {
+	font-size: 0.85em;
+	color: #64748b;
+	margin-left: auto;
+}
+
+.empty-state {
+	margin: 0;
+	font-size: 0.88em;
+	color: #64748b;
+	font-style: italic;
+}
+
+/* Topic #25: Mistake Map Bar Chart */
+.mistake-chart {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+}
+
+.mistake-row {
+	display: grid;
+	grid-template-columns: 58px 1fr 34px;
+	align-items: center;
+	gap: 0.55em;
+	font-size: 0.85em;
+}
+
+.mistake-key {
+	display: inline-block;
+	text-align: center;
+	font-family: Monaco, Consolas, "DejaVu Sans Mono", monospace;
+	font-size: 0.85em;
+	font-weight: 700;
+	padding: 0.15em 0.35em;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	color: #0D1B2E;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mistake-bar-track {
+	height: 14px;
+	background: #e2e8f0;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.mistake-bar-fill {
+	height: 100%;
+	border-radius: 4px;
+	transition: width 0.2s ease;
+}
+
+.mistake-count {
+	text-align: right;
+	font-weight: 700;
+	color: #334155;
+}
+
+/*--------------------------------------------------------------
+Responsive Adjustments
+--------------------------------------------------------------*/
+@media (max-width: 600px) {
+	.test-area {
+		padding: 0 1em;
+	}
+
+	.stats-bar {
+		gap: 0.45em;
+	}
+
+	.stat-tile {
+		padding: 0.5em 0.4em;
+	}
+
+	.stat-value {
+		font-size: 1.25em;
+	}
+
+	.ghost-controls {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.meta {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.timer {
+		font-size: 2.3em;
+		text-align: center;
+	}
+
+	#reset {
+		width: 100%;
+		text-align: center;
+	}
 }
